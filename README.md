@@ -2,7 +2,14 @@
 
 A bilingual Thai and English immersive presentation about hydrogen fuel cell electric vehicles and hydrogen energy technology.
 
-## ระยะปัจจุบัน — Phase 4 / Batch 3: ฉาก 09–11
+## เปิดงานนำเสนอ
+
+- **ออนไลน์** เปิดงานนำเสนอ 29 ฉาก สลับภาษาไทยและอังกฤษได้ [GitHub Pages](https://beemkritsada.github.io/H2_FCEV/)
+- **ออฟไลน์** ดาวน์โหลด ZIP แตกไฟล์ทั้งหมด แล้วเปิด `OPEN-H2-FCEV.html` ด้วย Chrome หรือ Edge [ดาวน์โหลด ZIP](https://beemkritsada.github.io/H2_FCEV/downloads/H2-FCEV-Offline-Browser.zip) · [GitHub Releases](https://github.com/BeemKritsada/H2_FCEV/releases)
+
+GitHub Actions สร้างเว็บไซต์และ ZIP จากซอร์สชุดเดียวกันเมื่ออัปเดต `main` ผู้ดูแลสามารถสร้างแพ็กเกจในเครื่องด้วย `npm run release:offline-browser` หรือสร้างโปรแกรม Electron สำหรับ Windows x64 ด้วย `npm run release:offline` [คู่มือ build และ deploy](docs/offline-edition.md)
+
+## ระยะก่อนหน้า — Phase 4 / Batch 3: ฉาก 09–11
 
 เพิ่มภาพรวมจำนวนรถไฮโดรเจน ตลาดช่วงเปลี่ยนผ่าน และโครงสร้างรถพาณิชย์ รวม 20 ฉาก รักษางานฉาก 02–08 และ refinement ล่าสุด ใช้ `npm.cmd run batch-three:check` ตรวจข้อมูล คำแปล ฐานเปอร์เซ็นต์ และลำดับ 08 → 09 → 10 → 11 → 12 ดู [รายงาน Batch 3](docs/phase-4-batch-3.md) สำหรับไฟล์ที่แก้ assets และข้อจำกัดของ QA งานนี้ยังไม่ได้ deploy
 
@@ -50,9 +57,10 @@ Vite prints the local development URL in the terminal.
     npm run lint
     npm run build
     npm run build:offline
+    npm run release:offline
     npm run preview
 
-The production build is static and is written to dist/. The optional offline foundation build writes relative-path static files to dist-offline/ and does not create an app wrapper or installer. Vite source maps are disabled for production builds. The build base path defaults to / and can be set at build time with APP_BASE_PATH for a subpath or a future offline target.
+The production build is static and is written to dist/. `npm run build:offline` packages the Windows portable desktop edition (see docs/offline-edition.md); the older relative-path static build is now `npm run build:static-offline` (dist-offline/). Vite source maps are disabled for production builds. The build base path defaults to / and can be set at build time with APP_BASE_PATH for a subpath or a future offline target.
 
 ## Planned next phase
 

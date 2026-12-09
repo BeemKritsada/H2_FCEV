@@ -1,8 +1,10 @@
 import { ChevronDown, LayoutGrid, Maximize2, Minimize2, Pause, Play } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { LanguageToggle } from './LanguageToggle'
+import { OfflineDownloadButton } from './OfflineDownloadButton'
 import type { PresentationScene } from '../../scenes/scene-config'
 import { useMotion } from '../motion/motion-context'
+import '../../styles/offline-download.css'
 
 interface TopNavigationProps {
   activeScene: PresentationScene
@@ -59,6 +61,7 @@ export function TopNavigation({
           <MotionIcon size={18} strokeWidth={1.8} aria-hidden="true" />
         </button>
         <LanguageToggle language={language} onChange={onLanguageChange} />
+        {!__OFFLINE_EDITION__ && <OfflineDownloadButton />}
         <span aria-hidden="true" className="top-navigation__divider" />
         <button
           aria-label={isFullscreen ? t('navigation.exitFullscreen') : t('navigation.enterFullscreen')}

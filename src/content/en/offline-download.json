@@ -1,0 +1,6 @@
+{
+  "label": "Download Offline",
+  "available": "Download the offline presentation ({{details}})",
+  "checking": "Checking for the offline package…",
+  "unavailable": "The offline package has not been published yet"
+}

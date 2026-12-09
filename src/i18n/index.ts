@@ -24,11 +24,13 @@ import enOpeningHero from '../content/en/opening-hero.json'
 import thOpeningHero from '../content/th/opening-hero.json'
 import enShell from '../content/en/shell.json'
 import thShell from '../content/th/shell.json'
+import enOfflineDownload from '../content/en/offline-download.json'
+import thOfflineDownload from '../content/th/offline-download.json'
 
 export const i18nReady = i18n.use(initReactI18next).init({
   resources: {
-    en: { common: { ...en, batchTwo: enBatchTwo, batchThree: enBatchThree, batchFour: enBatchFour, batchFive: enBatchFive, batchSeven: enBatchSeven, batchEight: enBatchEight, coldChainScene: enColdChainScene, batchNine: enBatchNine, regionalMap: enRegionalMap, openingHero: enOpeningHero, shell: enShell } },
-    th: { common: { ...th, batchTwo: thBatchTwo, batchThree: thBatchThree, batchFour: thBatchFour, batchFive: thBatchFive, batchSeven: thBatchSeven, batchEight: thBatchEight, coldChainScene: thColdChainScene, batchNine: thBatchNine, regionalMap: thRegionalMap, openingHero: thOpeningHero, shell: thShell } },
+    en: { common: { ...en, batchTwo: enBatchTwo, batchThree: enBatchThree, batchFour: enBatchFour, batchFive: enBatchFive, batchSeven: enBatchSeven, batchEight: enBatchEight, coldChainScene: enColdChainScene, batchNine: enBatchNine, regionalMap: enRegionalMap, openingHero: enOpeningHero, shell: enShell, offlineDownload: enOfflineDownload } },
+    th: { common: { ...th, batchTwo: thBatchTwo, batchThree: thBatchThree, batchFour: thBatchFour, batchFive: thBatchFive, batchSeven: thBatchSeven, batchEight: thBatchEight, coldChainScene: thColdChainScene, batchNine: thBatchNine, regionalMap: thRegionalMap, openingHero: thOpeningHero, shell: thShell, offlineDownload: thOfflineDownload } },
   },
   lng: 'en',
   fallbackLng: 'en',

@@ -1,0 +1,12 @@
+/* Header "Download Offline" action: compact pill beside the language toggle; icon only on narrow screens. */
+.offline-download { display: inline-flex; flex: none; align-items: center; gap: 7px; min-height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 7px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .02em; text-decoration: none; white-space: nowrap; transition: background-color 160ms, border-color 160ms, color 160ms; }
+.offline-download:hover { background: #edf5ff; border-color: #c9dcf2; }
+.offline-download.is-unavailable { color: #9aabbd; border-style: dashed; cursor: not-allowed; }
+.offline-download.is-unavailable:hover { background: transparent; border-color: var(--line); }
+@media (max-width: 1100px) {
+  .offline-download { width: 40px; padding: 0; justify-content: center; }
+  .offline-download__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 760px) {
+  .offline-download { width: 32px; min-height: 32px; border-color: transparent; }
+}

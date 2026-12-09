@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -25,6 +25,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
@@ -34,6 +36,10 @@ jobs:
         run: npm ci
       - name: Build site
         run: npm run build
+      - name: Package offline presentation
+        run: npm run release:offline-browser
+      - name: Stage offline download
+        run: npm run stage:offline -- --browser
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
       - name: Upload site artifact
@@ -43,3 +49,16 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+      - name: Publish new offline version on GitHub Releases
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p 'require("./dist/downloads/offline-release.json").version')
+          tag="v$version"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            exit 0
+          fi
+          gh release create "$tag" dist/downloads/H2-FCEV-Offline-Browser.zip \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "H2 FCEV $tag" \
+            --notes 'Extract the ZIP and open OPEN-H2-FCEV.html in Chrome or Edge. The presentation works offline.'
